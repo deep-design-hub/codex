@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yaro0987.github.io/codex/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/shop.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/product.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/blog.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/blog-post.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/shipping.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/returns.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/size-guide.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/privacy.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yaro0987.github.io/codex/terms.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

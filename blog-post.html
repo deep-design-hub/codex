@@ -1,30 +1,40 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
+    <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Read stories, style guides, and editorials from the CODEX journal." />
-  <meta name="keywords" content="CODEX, fashion, clothing, ecommerce, men's fashion, women's fashion, accessories, new arrivals, streetwear, essentials" />
+  <meta name="description" content="Read in-depth style guides and fashion stories from the CODEX Journal." />
+  <meta name="keywords" content="CODEX journal post, fashion article, style tips" />
   <meta name="author" content="CODEX" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#111111" />
-  <link rel="canonical" href="blog-post.html" />
+  <meta name="msapplication-TileColor" content="#111111" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://yaro0987.github.io/codex/blog-post.html" />
+  <link rel="icon" type="image/png" href="imgs/codex black.png" />
+  <link rel="apple-touch-icon" href="imgs/codex black.png" />
   <meta property="og:site_name" content="CODEX" />
-  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
   <meta property="og:title" content="Journal Post — CODEX" />
-  <meta property="og:description" content="Read stories, style guides, and editorials from the CODEX journal." />
-  <meta property="og:url" content="blog-post.html" />
+  <meta property="og:description" content="Read in-depth style guides and fashion stories from the CODEX Journal." />
+  <meta property="og:url" content="https://yaro0987.github.io/codex/blog-post.html" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <meta property="og:image:alt" content="CODEX fashion collection" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Journal Post — CODEX" />
-  <meta name="twitter:description" content="Read stories, style guides, and editorials from the CODEX journal." />
+  <meta name="twitter:description" content="Read in-depth style guides and fashion stories from the CODEX Journal." />
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
-  <link rel="icon" type="image/png" href="imgs/codex black.png" />
   <title>Journal Post — CODEX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"CODEX Journal Post","publisher":{"@type":"Organization","name":"CODEX","logo":{"@type":"ImageObject","url":"https://yaro0987.github.io/codex/imgs/codex%20black.png"}},"mainEntityOfPage":"https://yaro0987.github.io/codex/blog-post.html","image":"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop","author":{"@type":"Organization","name":"CODEX"}}
+  </script>
 </head>
 <body>
   <!-- PAGE LOADER -->
@@ -547,6 +557,18 @@
   const id=new URLSearchParams(window.location.search).get('post')||'capsule-wardrobe';
   const post=posts[id]||posts['capsule-wardrobe'];
   document.title = post.title + ' — CODEX Journal';
+  const desc = (post.body && post.body[0] && post.body[0][1] ? post.body[0][1] : post.title).slice(0,160);
+  const can = 'https://yaro0987.github.io/codex/blog-post.html?post=' + encodeURIComponent(id);
+  document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', can);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', post.title + ' — CODEX Journal');
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', can);
+  document.querySelector('meta[property="og:image"]')?.setAttribute('content', post.img || '');
+  document.querySelector('meta[property="og:type"]')?.setAttribute('content', 'article');
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', post.title + ' — CODEX Journal');
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc);
+  document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', post.img || '');
   document.getElementById('postCrumb').textContent = post.title;
   document.getElementById('postTag').textContent = post.tag;
   document.getElementById('postTitle').textContent = post.title;

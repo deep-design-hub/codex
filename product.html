@@ -1,30 +1,40 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
+    <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
-  <meta name="keywords" content="CODEX, fashion, clothing, ecommerce, men's fashion, women's fashion, accessories, shop, modern apparel" />
+  <meta name="description" content="View full product details at CODEX. Explore price, colors, sizes, reviews, and order easily on WhatsApp." />
+  <meta name="keywords" content="CODEX product, product details, buy clothing, fashion item, WhatsApp order" />
   <meta name="author" content="CODEX" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#111111" />
-  <link rel="canonical" href="product.html" />
-  <meta property="og:site_name" content="CODEX" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Product Details â€” CODEX" />
-  <meta property="og:description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
-  <meta property="og:url" content="product.html" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Product Details â€” CODEX" />
-  <meta name="twitter:description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <meta name="msapplication-TileColor" content="#111111" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://yaro0987.github.io/codex/product.html" />
   <link rel="icon" type="image/png" href="imgs/codex black.png" />
-  <title>Product Details â€” CODEX</title>
+  <link rel="apple-touch-icon" href="imgs/codex black.png" />
+  <meta property="og:site_name" content="CODEX" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="product" />
+  <meta property="og:title" content="Product Details — CODEX" />
+  <meta property="og:description" content="View full product details at CODEX. Explore price, colors, sizes, reviews, and order easily on WhatsApp." />
+  <meta property="og:url" content="https://yaro0987.github.io/codex/product.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <meta property="og:image:alt" content="CODEX fashion collection" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Details — CODEX" />
+  <meta name="twitter:description" content="View full product details at CODEX. Explore price, colors, sizes, reviews, and order easily on WhatsApp." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <title>Product Details — CODEX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Product","name":"CODEX Product","brand":{"@type":"Brand","name":"CODEX"},"image":"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop","description":"Premium CODEX fashion product.","offers":{"@type":"Offer","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://yaro0987.github.io/codex/product.html"}}
+  </script>
 </head>
 <body>
   <!-- PAGE LOADER -->
@@ -618,7 +628,18 @@
       const p = products.find(x=>x.id===id) || products[0];
       if(!p) return;
 
-      document.title = p.name + ' â€” CODEX';
+      document.title = p.name + ' — CODEX';
+      const desc = (p.description || ('Shop ' + p.name + ' at CODEX.')).slice(0,160);
+      const can = 'https://yaro0987.github.io/codex/product.html?id=' + encodeURIComponent(p.id);
+      document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', can);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', p.name + ' — CODEX');
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
+      document.querySelector('meta[property="og:url"]')?.setAttribute('content', can);
+      document.querySelector('meta[property="og:image"]')?.setAttribute('content', (p.images && p.images[0]) ? p.images[0] : '');
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', p.name + ' — CODEX');
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', desc);
+      document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', (p.images && p.images[0]) ? p.images[0] : '');
       const metaDesc = document.querySelector('meta[name="description"]');
       if(metaDesc) metaDesc.setAttribute('content', p.description);
       const ogTitle = document.querySelector('meta[property="og:title"]');
