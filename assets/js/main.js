@@ -122,6 +122,12 @@
       const drawer = document.getElementById('mobileDrawer');
       const overlay = document.getElementById('drawerOverlay');
 
+      const mobileSearchPanel = document.getElementById('mobileSearchPanel');
+      const mobileCategoriesPanel = document.getElementById('mobileCategoriesPanel');
+      function closeMobileSubpanels(){
+        if (mobileSearchPanel) { mobileSearchPanel.classList.remove('open'); mobileSearchPanel.setAttribute('aria-hidden','true'); }
+        if (mobileCategoriesPanel) { mobileCategoriesPanel.classList.remove('open'); mobileCategoriesPanel.setAttribute('aria-hidden','true'); }
+      }
       function openMenu() {
         if (drawer) drawer.classList.add('open');
         if (overlay) overlay.classList.add('open');
@@ -130,6 +136,7 @@
       }
       function closeMenu() {
         if (drawer) drawer.classList.remove('open');
+        closeMobileSubpanels();
         if (overlay) overlay.classList.remove('open');
         if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
@@ -140,6 +147,31 @@
       if (drawer) {
         drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
       }
+
+      // mobile subpanels: search/categories
+      const mobileOpenSearch = document.getElementById('mobileOpenSearch');
+      const mobileOpenCategories = document.getElementById('mobileOpenCategories');
+      const mobileSearchBack = document.getElementById('mobileSearchBack');
+      const mobileCategoriesBack = document.getElementById('mobileCategoriesBack');
+      function openMobileSubpanel(panel){
+        if(!panel) return;
+        openMenu();
+        closeMobileSubpanels();
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden','false');
+      }
+      if (mobileOpenSearch) mobileOpenSearch.addEventListener('click', function(){ openMobileSubpanel(mobileSearchPanel); const inp=document.getElementById('mobileSearchInput'); if(inp) setTimeout(()=>inp.focus(), 200); });
+      if (mobileOpenCategories) mobileOpenCategories.addEventListener('click', function(){ openMobileSubpanel(mobileCategoriesPanel); });
+      if (mobileSearchBack) mobileSearchBack.addEventListener('click', function(){ if(mobileSearchPanel){ mobileSearchPanel.classList.remove('open'); mobileSearchPanel.setAttribute('aria-hidden','true'); } });
+      if (mobileCategoriesBack) mobileCategoriesBack.addEventListener('click', function(){ if(mobileCategoriesPanel){ mobileCategoriesPanel.classList.remove('open'); mobileCategoriesPanel.setAttribute('aria-hidden','true'); } });
+
+      // mobile quick actions (icons remain icons)
+      const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+      const mobileWishlistBtn = document.getElementById('mobileWishlistBtn');
+      const mobileCartBtn = document.getElementById('mobileCartBtn');
+      if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', function(){ const t=document.getElementById('themeToggle'); if(t) t.click(); });
+      if (mobileWishlistBtn) mobileWishlistBtn.addEventListener('click', function(){ closeMenu(); const t=document.getElementById('wishlistToggle'); if(t) t.click(); });
+      if (mobileCartBtn) mobileCartBtn.addEventListener('click', function(){ closeMenu(); const t=document.getElementById('cartToggle'); if(t) t.click(); });
 
       // ---------- COUNTDOWN ----------
       function getSaleEnd() {
