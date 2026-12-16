@@ -345,15 +345,25 @@
         </div>
         <div class="mobile-subpanel-body">
           <div class="mobile-cat-list">
-            <a href="shop.html?category=tops">Tops <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=bottoms">Bottoms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=dresses">Dresses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=outerwear">Outerwear <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=shoes">Shoes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=accessories">Accessories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html?category=knitwear">Knitwear <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
-            <a href="shop.html">Shop All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
+            <button class="mobile-cat-item" type="button" data-mobile-cat="women"><span>Women</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="mobile-cat-item" type="button" data-mobile-cat="men"><span>Men</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="mobile-cat-item" type="button" data-mobile-cat="accessories"><span>Accessories</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="mobile-cat-item" type="button" data-mobile-cat="collections"><span>Collections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></button>
+            <a class="mobile-cat-item mobile-cat-link" href="shop.html"><span>Shop All</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>
           </div>
+        </div>
+      </div>
+
+      <div class="mobile-subpanel" id="mobileSubCategoriesPanel" aria-hidden="true">
+        <div class="mobile-subpanel-head">
+          <button class="icon-btn mobile-subpanel-back" id="mobileSubCategoriesBack" aria-label="Back to categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h3 id="mobileSubCategoriesTitle">Category</h3>
+          <div style="width:42px;height:42px;"></div>
+        </div>
+        <div class="mobile-subpanel-body">
+          <div class="mobile-cat-list" id="mobileSubCategoriesList"></div>
         </div>
       </div>
     </div>

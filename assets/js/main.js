@@ -127,6 +127,8 @@
       function closeMobileSubpanels(){
         if (mobileSearchPanel) { mobileSearchPanel.classList.remove('open'); mobileSearchPanel.setAttribute('aria-hidden','true'); }
         if (mobileCategoriesPanel) { mobileCategoriesPanel.classList.remove('open'); mobileCategoriesPanel.setAttribute('aria-hidden','true'); }
+        const sub = document.getElementById('mobileSubCategoriesPanel');
+        if (sub) { sub.classList.remove('open'); sub.setAttribute('aria-hidden','true'); }
       }
       function openMenu() {
         if (drawer) drawer.classList.add('open');
@@ -153,10 +155,51 @@
       const mobileOpenCategories = document.getElementById('mobileOpenCategories');
       const mobileSearchBack = document.getElementById('mobileSearchBack');
       const mobileCategoriesBack = document.getElementById('mobileCategoriesBack');
+      const mobileSubCategoriesPanel = document.getElementById('mobileSubCategoriesPanel');
+      const mobileSubCategoriesBack = document.getElementById('mobileSubCategoriesBack');
+      const mobileSubCategoriesTitle = document.getElementById('mobileSubCategoriesTitle');
+      const mobileSubCategoriesList = document.getElementById('mobileSubCategoriesList');
+      const mobileCategoryData = {
+        women: { title: 'Women', items: [
+          {label:'Dresses', href:'shop.html?category=dresses'},
+          {label:'Tops & Blouses', href:'shop.html?category=tops'},
+          {label:'Trousers & Pants', href:'shop.html?category=bottoms'},
+          {label:'Coats & Jackets', href:'shop.html?category=outerwear'},
+          {label:'Knitwear', href:'shop.html?category=knitwear'},
+          {label:'Skirts', href:'shop.html?category=bottoms'}
+        ]},
+        men: { title: 'Men', items: [
+          {label:'Shirts', href:'shop.html?category=tops'},
+          {label:'T-Shirts & Essentials', href:'shop.html?category=tops'},
+          {label:'Jackets & Overshirts', href:'shop.html?category=outerwear'},
+          {label:'Denim', href:'shop.html?category=outerwear'},
+          {label:'Trousers', href:'shop.html?category=bottoms'},
+          {label:'Footwear', href:'shop.html?category=shoes'}
+        ]},
+        accessories: { title: 'Accessories', items: [
+          {label:'Watches', href:'shop.html?category=accessories'},
+          {label:'Bags & Leather', href:'shop.html?category=accessories'},
+          {label:'Sunglasses', href:'shop.html?category=accessories'},
+          {label:'Belts', href:'shop.html?category=accessories'},
+          {label:'Jewelry', href:'shop.html?category=accessories'},
+          {label:'Scarves', href:'shop.html?category=accessories'}
+        ]},
+        collections: { title: 'Collections', items: [
+          {label:'New Arrivals', href:'shop.html#new-arrivals'},
+          {label:'Best Sellers', href:'shop.html#best-sellers'},
+          {label:'The B&W Edit', href:'shop.html'},
+          {label:'Sale', href:'shop.html?sale=1'},
+          {label:'Shop All', href:'shop.html'}
+        ]}
+      };
+      function closeMobileSubpanelsAll(){
+        closeMobileSubpanels();
+        if (mobileSubCategoriesPanel) { mobileSubCategoriesPanel.classList.remove('open'); mobileSubCategoriesPanel.setAttribute('aria-hidden','true'); }
+      }
       function openMobileSubpanel(panel){
         if(!panel) return;
         openMenu();
-        closeMobileSubpanels();
+        closeMobileSubpanelsAll();
         panel.classList.add('open');
         panel.setAttribute('aria-hidden','false');
       }
@@ -164,6 +207,22 @@
       if (mobileOpenCategories) mobileOpenCategories.addEventListener('click', function(){ openMobileSubpanel(mobileCategoriesPanel); });
       if (mobileSearchBack) mobileSearchBack.addEventListener('click', function(){ if(mobileSearchPanel){ mobileSearchPanel.classList.remove('open'); mobileSearchPanel.setAttribute('aria-hidden','true'); } });
       if (mobileCategoriesBack) mobileCategoriesBack.addEventListener('click', function(){ if(mobileCategoriesPanel){ mobileCategoriesPanel.classList.remove('open'); mobileCategoriesPanel.setAttribute('aria-hidden','true'); } });
+      if (mobileSubCategoriesBack) mobileSubCategoriesBack.addEventListener('click', function(){ if(mobileSubCategoriesPanel){ mobileSubCategoriesPanel.classList.remove('open'); mobileSubCategoriesPanel.setAttribute('aria-hidden','true'); } openMobileSubpanel(mobileCategoriesPanel); });
+      document.querySelectorAll('[data-mobile-cat]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          const key = btn.getAttribute('data-mobile-cat');
+          const data = mobileCategoryData[key];
+          if(!data || !mobileSubCategoriesPanel) return;
+          if (mobileSubCategoriesTitle) mobileSubCategoriesTitle.textContent = data.title;
+          if (mobileSubCategoriesList) {
+            mobileSubCategoriesList.innerHTML = data.items.map(function(item){
+              return '<a class="mobile-cat-item mobile-cat-link" href="'+item.href+'"><span>'+item.label+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:16px;height:16px"><path d="m9 6 6 6-6 6"/></svg></a>';
+            }).join('');
+          }
+          mobileSubCategoriesPanel.classList.add('open');
+          mobileSubCategoriesPanel.setAttribute('aria-hidden','false');
+        });
+      });
 
       // mobile quick actions (icons remain icons)
       const mobileThemeToggle = document.getElementById('mobileThemeToggle');
