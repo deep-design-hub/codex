@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" viewBox="0 0 170 40" role="img" aria-label="CODEX">
+  <defs>
+    <style>
+      .word { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 700; letter-spacing: 5px; fill: #F5F5F3; }
+      .dot { fill: #C8AA7D; }
+      .tag { font-family: Arial, Helvetica, sans-serif; font-size: 6.5px; letter-spacing: 3.6px; fill: #F5F5F3; }
+    </style>
+  </defs>
+  <text class="word" x="0" y="26">CODEX</text>
+  <circle class="dot" cx="136" cy="8" r="2.8"/>
+  <text class="tag" x="2" y="38">MODERN APPAREL</text>
+</svg>

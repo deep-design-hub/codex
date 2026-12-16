@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
+  <meta name="keywords" content="CODEX, fashion, clothing, ecommerce, men's fashion, women's fashion, accessories, shop, modern apparel" />
+  <meta name="author" content="CODEX" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="canonical" href="product.html" />
+  <meta property="og:site_name" content="CODEX" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Product Details â€” CODEX" />
+  <meta property="og:description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
+  <meta property="og:url" content="product.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Details â€” CODEX" />
+  <meta name="twitter:description" content="Shop product details at CODEX. Premium quality, modern style, and easy ordering." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <link rel="icon" type="image/png" href="imgs/codex black.png" />
+  <title>Product Details â€” CODEX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader" aria-label="Loading" role="status">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <img src="imgs/codex white.png" alt="CODEX" class="loader-logo">
+      </div>
+      <div class="loader-line"><span class="loader-line-fill"></span></div>
+      <div class="loader-text">Loading experience</div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg>
+          Free shipping on orders over $120
+        </span>
+      </div>
+      <div class="topbar-center">
+        Mid-Season Sale: Up to 40% off selected styles <a href="shop.html">Shop now</a>
+      </div>
+      <div class="topbar-right">
+        <select class="topbar-select" aria-label="Select currency">
+          <option value="usd">USD $</option>
+          <option value="eur">EUR &euro;</option>
+          <option value="gbp">GBP &pound;</option>
+          <option value="ngn" selected>NGN &#8358;</option>
+        </select>
+        <span class="divider-v"></span>
+        <select class="topbar-select" aria-label="Select language">
+          <option value="en" selected>English</option>
+          <option value="fr">Fran&ccedil;ais</option>
+          <option value="es">Espa&ntilde;ol</option>
+        </select>
+        <span class="divider-v"></span>
+        <a href="contact.html#store">Store Locator</a>
+        <a href="contact.html">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="CODEX home">
+          <img class="logo-light" src="imgs/codex black.png" alt="CODEX" width="160" height="44">
+          <img class="logo-dark" src="imgs/codex white.png" alt="CODEX" width="160" height="44">
+        </a>
+
+        <div class="header-center">
+          <div class="search-wrap" id="searchWrap">
+            <label class="search-bar" aria-label="Search products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Search products, categories, brands..." autocomplete="off" />
+              <span class="search-kbd">Enter</span>
+            </label>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+
+          <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/>
+            </svg>
+            <span class="tooltip">Theme</span>
+          </button>
+
+          <a class="icon-btn" href="account.html" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="tooltip">Account</span>
+          </a>
+
+          <a class="icon-btn" href="compare.html" aria-label="Compare" id="compareLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/>
+            </svg>
+            <span class="badge-count" id="compareCount">0</span>
+            <span class="tooltip">Compare</span>
+          </a>
+
+          <button class="icon-btn" id="wishlistToggle" aria-label="Open wishlist" aria-expanded="false" aria-controls="wishlistDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="badge-count" id="wishCount">2</span>
+            <span class="tooltip">Wishlist</span>
+          </button>
+
+          <button class="icon-btn" id="cartToggle" aria-label="Open cart" aria-expanded="false" aria-controls="cartDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/>
+            </svg>
+            <span class="badge-count" id="cartCount">3</span>
+            <span class="tooltip">Bag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="container">
+        <div class="header-bottom-left">
+          <button class="categories-btn" id="categoriesBtn" aria-expanded="false" aria-controls="megaMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 5h2v2H4zM10 6h10M4 11h2v2H4zM10 12h10M4 17h2v2H4zM10 18h10"/>
+            </svg>
+            <span>Browse Categories</span>
+            <svg class="cat-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <nav class="bottom-nav" aria-label="Primary navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="shop.html#categories">Collections</a>
+            <a href="shop.html#new-arrivals">New Arrivals</a>
+            <a href="about.html#lookbook">Lookbook</a>
+            <a href="blog.html">Blog</a>
+            <a href="shop.html?sale=1" class="sale-link">Sale</a>
+          </nav>
+        </div>
+
+        <div class="header-bottom-right">
+          <div class="header-promo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5L20 7"/>
+            </svg>
+            <span><strong>Free returns</strong> within 30 days</span>
+          </div>
+          <a class="support-link" href="tel:+2348165458444">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>08165458444</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MEGA MENU -->
+      <div class="mega-menu" id="megaMenu" aria-hidden="true">
+        <div class="mega-inner">
+          <div class="mega-col">
+            <h4 class="mega-title">Women</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="dress">Dresses</a></li>
+              <li><a href="shop.html" data-search="top">Tops &amp; Blouses</a></li>
+              <li><a href="shop.html" data-search="trouser">Trousers &amp; Pants</a></li>
+              <li><a href="shop.html" data-search="coat">Coats &amp; Jackets</a></li>
+              <li><a href="shop.html" data-search="knit">Knitwear</a></li>
+              <li><a href="shop.html" data-search="skirt">Skirts</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4 class="mega-title">Men</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="shirt">Shirts</a></li>
+              <li><a href="shop.html" data-search="tee">T-Shirts &amp; Essentials</a></li>
+              <li><a href="shop.html" data-search="jacket">Jackets &amp; Overshirts</a></li>
+              <li><a href="shop.html" data-search="denim">Denim</a></li>
+              <li><a href="shop.html" data-search="trouser">Trousers</a></li>
+              <li><a href="shop.html" data-search="shoe">Footwear</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4 class="mega-title">Accessories</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="watch">Watches</a></li>
+              <li><a href="shop.html" data-search="bag">Bags &amp; Leather</a></li>
+              <li><a href="shop.html" data-search="sunglass">Sunglasses</a></li>
+              <li><a href="shop.html" data-search="belt">Belts</a></li>
+              <li><a href="shop.html" data-search="jewel">Jewelry</a></li>
+              <li><a href="shop.html" data-search="scarf">Scarves</a></li>
+            </ul>
+          </div>
+          <div class="mega-col mega-col-cards">
+            <h4 class="mega-title">Featured</h4>
+            <a class="mega-card" href="shop.html#new-arrivals">
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=600&auto=format&fit=crop" alt="New arrivals" loading="lazy">
+              <div class="mega-card-body">
+                <span class="mega-card-label">Just dropped</span>
+                <strong>New Arrivals</strong>
+              </div>
+            </a>
+            <a class="mega-card" href="shop.html">
+              <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=600&auto=format&fit=crop" alt="The monochrome edit" loading="lazy">
+              <div class="mega-card-body">
+                <span class="mega-card-label">Signature</span>
+                <strong>The B&amp;W Edit</strong>
+              </div>
+            </a>
+          </div>
+          <div class="mega-col mega-col-visual">
+            <a class="mega-visual" href="shop.html">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=900&auto=format&fit=crop" alt="Shop the collection" loading="lazy">
+              <div class="mega-visual-overlay">
+                <span class="mega-card-label">Season 2026</span>
+                <strong>Shop the full collection</strong>
+                <span class="mega-visual-cta">Explore &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="mega-bottom">
+          <span>Free shipping on orders over $120</span>
+          <span class="mega-bottom-dot"></span>
+          <span>30-day returns</span>
+          <span class="mega-bottom-dot"></span>
+          <a href="shop.html" class="mega-bottom-sale">Shop Sale &mdash; Up to 40% off</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Menu</h3>
+      <button class="icon-btn" id="menuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="shop.html">Shop <span>02</span></a>
+      <a href="shop.html#categories">Collections <span>03</span></a>
+      <a href="shop.html#new-arrivals">New Arrivals <span>04</span></a>
+      <a href="about.html#lookbook">Lookbook <span>05</span></a>
+      <a href="blog.html">Journal <span>06</span></a>
+      <a href="shop.html?sale=1" style="color:#C94B3C">Sale <span>07</span></a>
+      <a href="contact.html">Contact <span>08</span></a>
+    </nav>
+  </aside>
+
+
+
+  <section class="page-hero page-hero-small">
+    <div class="container">
+      <div class="breadcrumb" id="breadcrumb">
+        <a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="breadcrumbName">Product</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section product-detail" id="productDetail">
+    <div class="container">
+      <div class="product-detail-grid">
+        <div class="product-gallery">
+          <div class="product-gallery-main">
+            <img id="detailImage" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop" alt="Product image">
+          </div>
+          <div class="product-gallery-thumbs" id="detailThumbs"></div>
+        </div>
+
+        <div class="product-detail-info">
+          <span class="eyebrow" id="detailBrand">CODEX</span>
+          <h1 id="detailName">Product Name</h1>
+          <div class="detail-rating" id="detailRating"></div>
+          <div class="detail-price">
+            <span class="detail-current" id="detailPrice">$0.00</span>
+            <span class="detail-old" id="detailOldPrice"></span>
+            <span class="detail-badge" id="detailBadge"></span>
+          </div>
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <div class="detail-block">
+            <div class="detail-label">Color: <strong id="detailColorName"></strong></div>
+            <div class="detail-colors" id="detailColors"></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label-row"><span class="detail-label" style="margin:0;">Size</span><a href="size-guide.html" class="detail-inline-link">Size guide</a></div>
+            <div class="detail-sizes" id="detailSizes"></div>
+          </div>
+
+          <div class="detail-actions">
+            <div class="qty-control">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">-</button>
+              <input type="number" id="qtyInput" value="1" min="1" max="99">
+              <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn-primary" id="detailAddToBag">Add to bag <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg></button>
+          </div>
+
+          <div class="detail-secondary-actions">
+            <button class="detail-secondary-btn" id="detailWish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg> Add to wishlist</button>
+            <button class="detail-secondary-btn" id="detailCompare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg> Compare</button>
+            <a class="detail-secondary-btn" id="detailWhatsApp" href="https://wa.me/2348165458444" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg> Order on WhatsApp</a>
+          </div>
+
+          <div class="detail-perks">
+            <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M16 10h4l2 2v3h-6v-5z"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Free shipping over $120</span></div>
+            <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg><span>30-day easy returns</span></div>
+            <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 20 6v6c0 5-3.5 7.5-8 10-4.5-2.5-8-5-8-10V6l8-4z"/><path d="m9 12 2 2 4-5"/></svg><span>Secure checkout</span></div>
+          </div>
+
+          <div class="detail-accordion">
+            <div class="detail-acc-item open">
+              <button class="detail-acc-head" type="button">Product details <span>+</span></button>
+              <div class="detail-acc-body"><ul id="detailList"></ul></div>
+            </div>
+            <div class="detail-acc-item">
+              <button class="detail-acc-head" type="button">Fabric &amp; Fit <span>+</span></button>
+              <div class="detail-acc-body"><p id="detailFabric"></p></div>
+            </div>
+            <div class="detail-acc-item">
+              <button class="detail-acc-head" type="button">Shipping &amp; Returns <span>+</span></button>
+              <div class="detail-acc-body"><p>Free shipping on orders over $120. Easy 30-day returns and exchanges. Delivery within 2–5 business days for most locations. For help, contact us on WhatsApp at 08165458444.</p></div>
+            </div>
+            <div class="detail-acc-item">
+              <button class="detail-acc-head" type="button">Care instructions <span>+</span></button>
+              <div class="detail-acc-body"><p id="detailCare"></p></div>
+            </div>
+          </div>
+
+          <div class="detail-meta">
+            <p class="detail-sku">SKU: <span id="detailSku"></span></p>
+            <p class="detail-sku">Category: <a id="detailCategoryLink" href="shop.html">Category</a></p>
+            <p class="detail-sku">Availability: <span style="color:#6a9a6a;font-weight:600;">In stock</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Why you'll love it</span>
+          <h2>Made for everyday confidence.</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card"><h3>Premium feel</h3><p>Carefully selected materials and a finish that feels as good as it looks.</p></div>
+        <div class="info-card"><h3>Easy styling</h3><p>Designed to pair effortlessly with your CODEX wardrobe staples.</p></div>
+        <div class="info-card"><h3>Built to last</h3><p>Timeless design and quality construction you can wear again and again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ratings & Reviews</span>
+          <h2>What customers say</h2>
+        </div>
+        <button class="like-pill" id="productLikeBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="productLikeText">Like this product</span> (<span id="productLikeCount">24</span>)
+        </button>
+      </div>
+
+      <div class="review-summary">
+        <div>
+          <div class="review-score" id="reviewScore">4.8</div>
+          <div class="review-score-label">Based on <span id="reviewTotal">124</span> reviews</div>
+          <div class="stars" id="reviewStars" style="color:var(--accent-dark);font-size:20px;">★★★★★</div>
+        </div>
+        <div class="rating-bars">
+          <div class="rating-bar-row"><span>5 stars</span><div class="rating-bar"><span style="width:78%"></span></div><span>78%</span></div>
+          <div class="rating-bar-row"><span>4 stars</span><div class="rating-bar"><span style="width:14%"></span></div><span>14%</span></div>
+          <div class="rating-bar-row"><span>3 stars</span><div class="rating-bar"><span style="width:5%"></span></div><span>5%</span></div>
+          <div class="rating-bar-row"><span>2 stars</span><div class="rating-bar"><span style="width:2%"></span></div><span>2%</span></div>
+          <div class="rating-bar-row"><span>1 star</span><div class="rating-bar"><span style="width:1%"></span></div><span>1%</span></div>
+        </div>
+      </div>
+
+      <div class="review-list" id="reviewList">
+        <div class="review-card">
+          <div class="review-card-head">
+            <div><div class="review-author">Ada</div><div class="review-meta">Verified buyer · Dec 10, 2026</div></div>
+            <div class="stars" style="color:var(--accent-dark);">★★★★★</div>
+          </div>
+          <p>"The quality is amazing and the fit is exactly what I wanted. Definitely ordering more."</p>
+          <div class="review-actions">
+            <button class="mini-action helpful-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Helpful (<span class="helpful-count">12</span>)</button>
+            <button class="mini-action comment-reply-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Reply</button>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-card-head">
+            <div><div class="review-author">Daniel</div><div class="review-meta">Verified buyer · Dec 6, 2026</div></div>
+            <div class="stars" style="color:var(--accent-dark);">★★★★★</div>
+          </div>
+          <p>"Looks even better in person. The fabric feels premium and the delivery was fast."</p>
+          <div class="review-actions">
+            <button class="mini-action helpful-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Helpful (<span class="helpful-count">8</span>)</button>
+            <button class="mini-action comment-reply-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Reply</button>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-card-head">
+            <div><div class="review-author">Kemi</div><div class="review-meta">Verified buyer · Nov 29, 2026</div></div>
+            <div class="stars" style="color:var(--accent-dark);">★★★★☆</div>
+          </div>
+          <p>"Clean design and very comfortable. Easy to style with everything in my closet."</p>
+          <div class="review-actions">
+            <button class="mini-action helpful-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Helpful (<span class="helpful-count">5</span>)</button>
+            <button class="mini-action comment-reply-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Reply</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-form-wrap">
+        <h3>Write a review</h3>
+        <p>Share your experience with this product.</p>
+        <form id="reviewForm">
+          <div class="star-input" id="starInput">
+            <button type="button" class="star-btn" data-star="1">★</button>
+            <button type="button" class="star-btn" data-star="2">★</button>
+            <button type="button" class="star-btn" data-star="3">★</button>
+            <button type="button" class="star-btn" data-star="4">★</button>
+            <button type="button" class="star-btn" data-star="5">★</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label for="reviewName">Name</label><input id="reviewName" type="text" placeholder="Your name" required></div>
+            <div class="form-field"><label for="reviewEmail">Email</label><input id="reviewEmail" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="form-field"><label for="reviewText">Your review</label><textarea id="reviewText" placeholder="Write your review..." required></textarea></div>
+          <button class="btn-primary" type="submit">Submit review</button>
+          <p id="reviewNote" style="margin-top:12px;font-size:13px;color:var(--text-muted);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">You may also like</span>
+          <h2>Related products</h2>
+        </div>
+        <a class="link-arrow" href="shop.html">View all products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- SLIDE PANELS -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+  <aside class="side-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:4px;display:block;">Shopping bag</span>
+        <h3>Your cart</h3>
+      </div>
+      <button class="drawer-close" id="cartDrawerClose" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Subtotal</span><strong id="cartDrawerTotal">$0.00</strong></div>
+      <p class="drawer-note">Shipping and taxes calculated at checkout.</p>
+      <a class="btn-primary" href="cart.html" style="width:100%;justify-content:center;">View cart</a>
+      <a class="btn-ghost-dark" href="checkout.html" style="width:100%;justify-content:center;text-align:center;">Checkout</a>
+    </div>
+  </aside>
+
+  <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:4px;display:block;">Saved items</span>
+        <h3>Your wishlist</h3>
+      </div>
+      <button class="drawer-close" id="wishlistDrawerClose" aria-label="Close wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="wishlistDrawerBody"></div>
+    <div class="drawer-foot">
+      <a class="btn-primary" href="wishlist.html" style="width:100%;justify-content:center;">View wishlist</a>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="imgs/codex white.png" alt="CODEX" width="180" height="40">
+          <p>A modern fashion marketplace built for people who value quality, simplicity, and timeless style.</p>
+          <div class="socials" aria-label="Social media">
+            <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a class="social" href="https://x.com/" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="social" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+            <a class="social" href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 3 5.73 3 9.93c0 2.34 1.25 4.44 3.15 5.22.35.14.67 0 .77-.38l.26-1.02c.08-.31.05-.42-.18-.69-.62-.73-.91-1.68-.91-2.78 0-3.58 2.68-6.79 6.98-6.79 3.81 0 5.9 2.33 5.9 5.44 0 4.09-1.81 7.54-4.5 7.54-1.48 0-2.59-1.23-2.24-2.73.43-1.8 1.25-3.74 1.25-5.04 0-1.16-.62-2.13-1.91-2.13-1.52 0-2.74 1.57-2.74 3.67 0 1.34.45 2.24.45 2.24l-1.83 7.75c-.54 2.3-.08 5.12-.04 5.4.02.17.24.21.34.08.14-.19 1.97-2.44 2.59-4.69.18-.64 1.02-3.98 1.02-3.98.5.96 1.97 1.8 3.53 1.8 4.64 0 7.79-4.23 7.79-9.9C22.67 5.74 18.3 2 12.04 2z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html?category=Women">Women</a></li>
+            <li><a href="shop.html?category=Men">Men</a></li>
+            <li><a href="shop.html#new-arrivals">New Arrivals</a></li>
+            <li><a href="shop.html?category=Accessories">Accessories</a></li>
+            <li><a href="shop.html?sale=1">Sale</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Careers</a></li>
+            <li><a href="about.html#values">Sustainability</a></li>
+            <li><a href="contact.html">Press</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Customer Service</a></li>
+            <li><a href="shipping.html">Shipping &amp; Delivery</a></li>
+            <li><a href="returns.html">Returns &amp; Exchanges</a></li>
+            <li><a href="size-guide.html">Size Guide</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>120 Fashion Avenue, New York, NY 10001</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>08165458444</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              <span>hello@codex.store</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CODEX. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Cookies</a>
+        </div>
+        <div class="payments" aria-label="Accepted payment methods">
+          <span class="pay-pill">VISA</span>
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">PayPal</span>
+          <span class="pay-pill">Apple Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="compare-bar" id="compareBar" aria-live="polite">
+    <span><strong id="compareCount">0</strong> products in compare</span>
+    <button type="button" id="compareView">Compare now</button>
+    <button type="button" class="compare-clear" id="compareClear">Clear</button>
+  </div>
+
+    <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const products = window.CODEX_PRODUCTS || [];
+      const p = products.find(x=>x.id===id) || products[0];
+      if(!p) return;
+
+      document.title = p.name + ' â€” CODEX';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if(metaDesc) metaDesc.setAttribute('content', p.description);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if(ogTitle) ogTitle.setAttribute('content', p.name + ' â€” CODEX');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if(ogDesc) ogDesc.setAttribute('content', p.description);
+      const ogImg = document.querySelector('meta[property="og:image"]');
+      if(ogImg) ogImg.setAttribute('content', p.images[0]);
+      const twTitle = document.querySelector('meta[name="twitter:title"]');
+      if(twTitle) twTitle.setAttribute('content', p.name + ' â€” CODEX');
+      const twDesc = document.querySelector('meta[name="twitter:description"]');
+      if(twDesc) twDesc.setAttribute('content', p.description);
+      const twImg = document.querySelector('meta[name="twitter:image"]');
+      if(twImg) twImg.setAttribute('content', p.images[0]);
+
+      const byId = (x)=>document.getElementById(x);
+      byId('breadcrumbName').textContent = p.name;
+      byId('detailBrand').textContent = p.brand;
+      byId('detailName').textContent = p.name;
+      byId('detailPrice').textContent = '$' + p.price.toFixed(2);
+      byId('detailOldPrice').textContent = p.oldPrice ? '$' + p.oldPrice.toFixed(2) : '';
+      byId('detailOldPrice').style.display = p.oldPrice ? '' : 'none';
+      byId('detailBadge').textContent = p.badge || '';
+      byId('detailBadge').style.display = p.badge ? 'inline-flex' : 'none';
+      byId('detailDesc').textContent = p.description;
+      byId('detailSku').textContent = p.sku;
+      byId('detailImage').src = p.images[0];
+      byId('detailImage').alt = p.name;
+
+      // rating
+      const full = Math.round(p.rating);
+      byId('detailRating').innerHTML = '<span class="stars">' + 'â˜…'.repeat(full) + 'â˜†'.repeat(5-full) + '</span><span>' + p.rating.toFixed(1) + ' (' + p.reviews + ' reviews)</span>';
+
+      // thumbs
+      const thumbs = byId('detailThumbs');
+      p.images.forEach((img, i) => {
+        const b = document.createElement('button');
+        b.className = 'detail-thumb' + (i===0?' active':'');
+        b.innerHTML = '<img src="'+img+'" alt="'+p.name+' thumbnail '+(i+1)+'">';
+        b.addEventListener('click', ()=>{
+          byId('detailImage').src = img;
+          thumbs.querySelectorAll('.detail-thumb').forEach(t=>t.classList.remove('active'));
+          b.classList.add('active');
+        });
+        thumbs.appendChild(b);
+      });
+
+      // colors
+      const colorsWrap = byId('detailColors');
+      let selectedColor = p.colors[0];
+      p.colors.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'color-dot' + (i===0?' active':'');
+        b.style.background = c.hex;
+        b.title = c.name;
+        b.setAttribute('aria-label', c.name);
+        b.addEventListener('click', ()=>{
+          colorsWrap.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+          b.classList.add('active');
+          selectedColor = c;
+          byId('detailColorName').textContent = c.name;
+          if(c.image){ byId('detailImage').src = c.image; }
+        });
+        colorsWrap.appendChild(b);
+      });
+      byId('detailColorName').textContent = selectedColor.name;
+
+      // sizes
+      const sizesWrap = byId('detailSizes');
+      let selectedSize = p.sizes[0];
+      p.sizes.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.className = 'size-btn' + (i===0?' active':'');
+        b.textContent = s;
+        b.addEventListener('click', ()=>{
+          sizesWrap.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+          b.classList.add('active');
+          selectedSize = s;
+        });
+        sizesWrap.appendChild(b);
+      });
+
+      // qty
+      const qty = byId('qtyInput');
+      byId('qtyMinus').addEventListener('click', ()=>{ qty.value = Math.max(1, parseInt(qty.value||1)-1); });
+      byId('qtyPlus').addEventListener('click', ()=>{ qty.value = Math.min(99, parseInt(qty.value||1)+1); });
+
+      // details list
+      const ul = byId('detailList');
+      p.details.forEach(d=>{ const li=document.createElement('li'); li.textContent=d; ul.appendChild(li); });
+      byId('detailFabric').textContent = 'Fabric: ' + p.fabric + '. Fit: ' + p.fit + '.';
+      const care = document.getElementById('detailCare'); if(care) care.textContent = p.care + '.';
+      const catLink = document.getElementById('detailCategoryLink'); if(catLink){ catLink.textContent = p.category; catLink.href = 'shop.html?category=' + encodeURIComponent(p.category); }
+
+      // accordion
+      document.querySelectorAll('.detail-acc-head').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+
+      function waLink(){
+        const msg = [
+          'Hello CODEX, I am interested in this product:',
+          'Product: ' + p.name,
+          'Brand: ' + p.brand,
+          'Price: $' + p.price.toFixed(2) + (p.oldPrice ? ' (was $'+p.oldPrice.toFixed(2)+')' : ''),
+          p.badge ? 'Tag: ' + p.badge : null,
+          'Category: ' + p.category,
+          'Color: ' + (selectedColor ? selectedColor.name : ''),
+          'Size: ' + selectedSize,
+          'Quantity: ' + (qty.value||1),
+          'SKU: ' + p.sku,
+          'Product link: ' + window.location.href,
+          'Please share availability and delivery details.'
+        ].filter(Boolean).join('\n');
+        return 'https://wa.me/2348165458444?text=' + encodeURIComponent(msg);
+      }
+      const wa = byId('detailWhatsApp');
+      wa.href = waLink();
+      wa.addEventListener('click', ()=>{ wa.href = waLink(); });
+
+      // add to bag
+      byId('detailAddToBag').addEventListener('click', ()=>{
+        const cartEl = document.getElementById('cartCount');
+        let n = parseInt(cartEl ? cartEl.textContent : '0', 10) || 0;
+        n += parseInt(qty.value||1,10);
+        if(cartEl) cartEl.textContent = String(n);
+        const btn = byId('detailAddToBag');
+        btn.textContent = 'Added to bag';
+        setTimeout(()=>{ btn.innerHTML = 'Add to bag <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>'; }, 1200);
+      });
+
+      // wishlist/compare
+      byId('detailWish').addEventListener('click', function(){
+        const el = document.getElementById('wishCount');
+        let n = parseInt(el ? el.textContent : '0', 10) || 0;
+        const on = this.classList.toggle('active');
+        n = on ? n+1 : Math.max(0,n-1);
+        if(el) el.textContent = String(n);
+      });
+      byId('detailCompare').addEventListener('click', function(){
+        this.classList.toggle('active');
+        alert(this.classList.contains('active') ? 'Added to compare: ' + p.name : 'Removed from compare: ' + p.name);
+      });
+
+      // related
+      const related = products.filter(x=>x.id!==p.id).slice(0,20);
+      const grid = byId('relatedGrid');
+      related.forEach(r=>{
+        const badge = r.badge ? '<div class="product-badges"><span class="p-badge '+(r.badge.includes('%')?'sale':'dark')+'">'+r.badge+'</span></div>' : '';
+        const old = r.oldPrice ? '<span class="price-old">$'+r.oldPrice.toFixed(2)+'</span>' : '';
+        const waMsg = encodeURIComponent(['Hello CODEX, I am interested in this product:','Product: '+r.name,'Brand: '+r.brand,'Price: $'+r.price.toFixed(2),'SKU: '+r.sku].join('\n'));
+        const colors=(r.colors||[]).slice(0,4).map((cc,i)=>'<button class="color-dot '+(i===0?'active':'')+'" style="background:'+cc.hex+'" title="'+cc.name+'" data-img="'+cc.image+'" aria-label="Color '+cc.name+'"></button>').join('');
+        const compareSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg>';
+        const wishSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+        const waSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>';
+        grid.innerHTML += `
+        <article class="product-card" data-id="${r.id}" data-category="${(r.category||'').toLowerCase()}">
+          <div class="product-media">
+            <a href="product.html?id=${r.id}">
+              <img class="img-primary" src="${r.images[0]}" alt="${r.name}" loading="lazy">
+              <img class="img-hover" src="${r.images[1]||r.images[0]}" alt="${r.name} alternate" loading="lazy">
+            </a>
+            ${badge}
+            <div class="product-actions">
+              <button class="quick-add" data-product="${r.name}">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare ${r.name}" title="Compare" data-name="${r.name}" data-price="${r.price.toFixed(2)}" data-brand="${r.brand}" data-badge="${r.badge||''}">${compareSvg}</button>
+              <a class="quick-action wa-btn" aria-label="Order ${r.name} on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=${waMsg}" target="_blank" rel="noopener">${waSvg}</a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist">${wishSvg}</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">${r.brand}</span>
+            <h3 class="product-name"><a href="product.html?id=${r.id}">${r.name}</a></h3>
+            <div class="product-price"><span class="price-current">${r.price.toFixed(2)}</span> ${old}</div>
+            <div class="product-colors">${colors}</div>
+          </div>
+        </article>`;
+      });
+
+      // Bind actions for dynamically rendered related cards
+      grid.querySelectorAll('.product-card').forEach(prodCard => {
+        const img = prodCard.querySelector('.img-primary');
+        prodCard.querySelectorAll('.color-dot').forEach(dot => {
+          dot.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            prodCard.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));
+            dot.classList.add('active');
+            const newImg = dot.getAttribute('data-img');
+            if(img && newImg){ img.style.opacity='0.5'; const ni=new Image(); ni.onload=()=>{img.src=newImg; img.style.opacity='1';}; ni.src=newImg; }
+          });
+        });
+      });
+      grid.querySelectorAll('.quick-add').forEach(btn=>{ if(btn.dataset.bound) return; btn.dataset.bound='1'; btn.addEventListener('click',(e)=>{ e.preventDefault(); e.stopImmediatePropagation(); const prod=(window.CODEX_PRODUCTS||[]).find(p=>p.name===btn.getAttribute('data-product')); document.dispatchEvent(new CustomEvent('codex:add-to-cart',{detail:prod})); }); });
+      grid.querySelectorAll('.wish-btn').forEach(btn=>{ if(btn.dataset.bound) return; btn.dataset.bound='1'; btn.addEventListener('click',(e)=>{ e.preventDefault(); e.stopImmediatePropagation(); const card=btn.closest('.product-card'); const prod=(window.CODEX_PRODUCTS||[]).find(p=>p.name===card?.querySelector('.product-name')?.textContent?.trim()); document.dispatchEvent(new CustomEvent('codex:toggle-wish',{detail:{prod,btn}})); }); });
+      grid.querySelectorAll('.compare-btn').forEach(btn=>{ if(btn.dataset.bound) return; btn.dataset.bound='1'; btn.addEventListener('click',(e)=>{ e.preventDefault(); e.stopImmediatePropagation(); const prod=(window.CODEX_PRODUCTS||[]).find(p=>p.name===btn.dataset.name); document.dispatchEvent(new CustomEvent('codex:add-compare',{detail:prod})); }); });
+
+      // Reviews / likes
+      const likeBtn=document.getElementById('productLikeBtn');
+      const likeCount=document.getElementById('productLikeCount');
+      if(likeBtn && likeCount){
+        likeBtn.addEventListener('click', ()=>{
+          const on=likeBtn.classList.toggle('active');
+          likeCount.textContent = String(Number(likeCount.textContent||0) + (on?1:-1));
+          const t=document.getElementById('productLikeText'); if(t) t.textContent = on ? 'Liked' : 'Like this product';
+        });
+      }
+      document.querySelectorAll('.helpful-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const span=btn.querySelector('.helpful-count'); if(!span) return;
+          const on=btn.classList.toggle('active');
+          span.textContent = String(Number(span.textContent||0) + (on?1:-1));
+        });
+      });
+      let selectedRating=5;
+      const starBtns=[...document.querySelectorAll('.star-btn')];
+      function paintStars(n){ starBtns.forEach(b=>b.classList.toggle('active', Number(b.dataset.star)<=n)); }
+      paintStars(selectedRating);
+      starBtns.forEach(btn=>btn.addEventListener('click', ()=>{ selectedRating=Number(btn.dataset.star); paintStars(selectedRating); }));
+      const reviewForm=document.getElementById('reviewForm');
+      if(reviewForm){
+        reviewForm.addEventListener('submit',(e)=>{
+          e.preventDefault();
+          const name=document.getElementById('reviewName').value.trim() || 'Customer';
+          const text=document.getElementById('reviewText').value.trim();
+          if(!text) return;
+          const stars='★'.repeat(selectedRating)+'☆'.repeat(5-selectedRating);
+          const card=document.createElement('div');
+          card.className='review-card';
+          card.innerHTML=`<div class="review-card-head"><div><div class="review-author">${name}</div><div class="review-meta">New review · Just now</div></div><div class="stars" style="color:var(--accent-dark);">${stars}</div></div><p></p><div class="review-actions"><button class="mini-action helpful-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>Helpful (<span class="helpful-count">0</span>)</button></div>`;
+          card.querySelector('p').textContent = '"' + text + '"';
+          card.querySelector('.helpful-btn').addEventListener('click', ()=>{ const span=card.querySelector('.helpful-count'); const on=card.querySelector('.helpful-btn').classList.toggle('active'); span.textContent = String(Number(span.textContent||0)+(on?1:-1)); });
+          document.getElementById('reviewList').prepend(card);
+          const total=document.getElementById('reviewTotal'); if(total) total.textContent = String(Number(total.textContent||0)+1);
+          document.getElementById('reviewNote').innerHTML='<span style="color:#6a9a6a;font-weight:600;">Review submitted.</span> Thanks for your feedback.';
+          reviewForm.reset(); selectedRating=5; paintStars(5);
+        });
+      }
+    })();
+  </script></body>
+</html>
+

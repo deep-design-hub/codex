@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CODEX â€” a modern fashion marketplace. Shop new arrivals, essentials, and timeless pieces for men and women." />
+  <meta name="keywords" content="CODEX, fashion, clothing, ecommerce, men's fashion, women's fashion, accessories, new arrivals, streetwear, essentials" />
+  <meta name="author" content="CODEX" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="canonical" href="index.html" />
+  <meta property="og:site_name" content="CODEX" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CODEX â€” Modern Fashion Marketplace" />
+  <meta property="og:description" content="Shop modern essentials, new arrivals, and timeless pieces for men and women at CODEX." />
+  <meta property="og:url" content="index.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CODEX â€” Modern Fashion Marketplace" />
+  <meta name="twitter:description" content="Shop modern essentials, new arrivals, and timeless pieces for men and women at CODEX." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" />
+  <link rel="icon" type="image/png" href="imgs/codex black.png" />
+  <title>CODEX â€” Modern Fashion Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader" aria-label="Loading" role="status">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <img src="imgs/codex white.png" alt="CODEX" class="loader-logo">
+      </div>
+      <div class="loader-line"><span class="loader-line-fill"></span></div>
+      <div class="loader-text">Loading experience</div>
+    </div>
+  </div>
+
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg>
+          Free shipping on orders over $120
+        </span>
+      </div>
+      <div class="topbar-center">
+        Mid-Season Sale: Up to 40% off selected styles <a href="shop.html">Shop now</a>
+      </div>
+      <div class="topbar-right">
+        <select class="topbar-select" aria-label="Select currency">
+          <option value="usd">USD $</option>
+          <option value="eur">EUR &euro;</option>
+          <option value="gbp">GBP &pound;</option>
+          <option value="ngn" selected>NGN &#8358;</option>
+        </select>
+        <span class="divider-v"></span>
+        <select class="topbar-select" aria-label="Select language">
+          <option value="en" selected>English</option>
+          <option value="fr">Fran&ccedil;ais</option>
+          <option value="es">Espa&ntilde;ol</option>
+        </select>
+        <span class="divider-v"></span>
+        <a href="contact.html#store">Store Locator</a>
+        <a href="contact.html">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="CODEX home">
+          <img class="logo-light" src="imgs/codex black.png" alt="CODEX" width="160" height="44">
+          <img class="logo-dark" src="imgs/codex white.png" alt="CODEX" width="160" height="44">
+        </a>
+
+        <div class="header-center">
+          <div class="search-wrap" id="searchWrap">
+            <label class="search-bar" aria-label="Search products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Search products, categories, brands..." autocomplete="off" />
+              <span class="search-kbd">Enter</span>
+            </label>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+
+          <button class="icon-btn" id="themeToggle" aria-label="Switch to dark mode" title="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c.2 0 .4 0 .6.02A7 7 0 0 0 21 12.17c0 .21.01.41 0 .62z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2.5M12 20.5V23M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M1 12h2.5M20.5 12H23M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77"/>
+            </svg>
+            <span class="tooltip">Theme</span>
+          </button>
+
+          <a class="icon-btn" href="account.html" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="tooltip">Account</span>
+          </a>
+
+          <a class="icon-btn" href="compare.html" aria-label="Compare" id="compareLink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/>
+            </svg>
+            <span class="badge-count" id="compareCount">0</span>
+            <span class="tooltip">Compare</span>
+          </a>
+
+          <button class="icon-btn" id="wishlistToggle" aria-label="Open wishlist" aria-expanded="false" aria-controls="wishlistDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span class="badge-count" id="wishCount">2</span>
+            <span class="tooltip">Wishlist</span>
+          </button>
+
+          <button class="icon-btn" id="cartToggle" aria-label="Open cart" aria-expanded="false" aria-controls="cartDrawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8V6a6 6 0 1 1 12 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/>
+            </svg>
+            <span class="badge-count" id="cartCount">3</span>
+            <span class="tooltip">Bag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bottom">
+      <div class="container">
+        <div class="header-bottom-left">
+          <button class="categories-btn" id="categoriesBtn" aria-expanded="false" aria-controls="megaMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 5h2v2H4zM10 6h10M4 11h2v2H4zM10 12h10M4 17h2v2H4zM10 18h10"/>
+            </svg>
+            <span>Browse Categories</span>
+            <svg class="cat-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+
+          <nav class="bottom-nav" aria-label="Primary navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="shop.html#categories">Collections</a>
+            <a href="shop.html#new-arrivals">New Arrivals</a>
+            <a href="about.html#lookbook">Lookbook</a>
+            <a href="blog.html">Blog</a>
+            <a href="shop.html?sale=1" class="sale-link">Sale</a>
+          </nav>
+        </div>
+
+        <div class="header-bottom-right">
+          <div class="header-promo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5L20 7"/>
+            </svg>
+            <span><strong>Free returns</strong> within 30 days</span>
+          </div>
+          <a class="support-link" href="tel:+2348165458444">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>08165458444</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MEGA MENU -->
+      <div class="mega-menu" id="megaMenu" aria-hidden="true">
+        <div class="mega-inner">
+          <div class="mega-col">
+            <h4 class="mega-title">Women</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="dress">Dresses</a></li>
+              <li><a href="shop.html" data-search="top">Tops &amp; Blouses</a></li>
+              <li><a href="shop.html" data-search="trouser">Trousers &amp; Pants</a></li>
+              <li><a href="shop.html" data-search="coat">Coats &amp; Jackets</a></li>
+              <li><a href="shop.html" data-search="knit">Knitwear</a></li>
+              <li><a href="shop.html" data-search="skirt">Skirts</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4 class="mega-title">Men</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="shirt">Shirts</a></li>
+              <li><a href="shop.html" data-search="tee">T-Shirts &amp; Essentials</a></li>
+              <li><a href="shop.html" data-search="jacket">Jackets &amp; Overshirts</a></li>
+              <li><a href="shop.html" data-search="denim">Denim</a></li>
+              <li><a href="shop.html" data-search="trouser">Trousers</a></li>
+              <li><a href="shop.html" data-search="shoe">Footwear</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4 class="mega-title">Accessories</h4>
+            <ul class="mega-links">
+              <li><a href="shop.html" data-search="watch">Watches</a></li>
+              <li><a href="shop.html" data-search="bag">Bags &amp; Leather</a></li>
+              <li><a href="shop.html" data-search="sunglass">Sunglasses</a></li>
+              <li><a href="shop.html" data-search="belt">Belts</a></li>
+              <li><a href="shop.html" data-search="jewel">Jewelry</a></li>
+              <li><a href="shop.html" data-search="scarf">Scarves</a></li>
+            </ul>
+          </div>
+          <div class="mega-col mega-col-cards">
+            <h4 class="mega-title">Featured</h4>
+            <a class="mega-card" href="shop.html#new-arrivals">
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=600&auto=format&fit=crop" alt="New arrivals" loading="lazy">
+              <div class="mega-card-body">
+                <span class="mega-card-label">Just dropped</span>
+                <strong>New Arrivals</strong>
+              </div>
+            </a>
+            <a class="mega-card" href="shop.html">
+              <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=600&auto=format&fit=crop" alt="The monochrome edit" loading="lazy">
+              <div class="mega-card-body">
+                <span class="mega-card-label">Signature</span>
+                <strong>The B&amp;W Edit</strong>
+              </div>
+            </a>
+          </div>
+          <div class="mega-col mega-col-visual">
+            <a class="mega-visual" href="shop.html">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=900&auto=format&fit=crop" alt="Shop the collection" loading="lazy">
+              <div class="mega-visual-overlay">
+                <span class="mega-card-label">Season 2026</span>
+                <strong>Shop the full collection</strong>
+                <span class="mega-visual-cta">Explore &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="mega-bottom">
+          <span>Free shipping on orders over $120</span>
+          <span class="mega-bottom-dot"></span>
+          <span>30-day returns</span>
+          <span class="mega-bottom-dot"></span>
+          <a href="shop.html" class="mega-bottom-sale">Shop Sale &mdash; Up to 40% off</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Menu</h3>
+      <button class="icon-btn" id="menuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="shop.html">Shop <span>02</span></a>
+      <a href="shop.html#categories">Collections <span>03</span></a>
+      <a href="shop.html#new-arrivals">New Arrivals <span>04</span></a>
+      <a href="about.html#lookbook">Lookbook <span>05</span></a>
+      <a href="blog.html">Journal <span>06</span></a>
+      <a href="shop.html?sale=1" style="color:#C94B3C">Sale <span>07</span></a>
+      <a href="contact.html">Contact <span>08</span></a>
+    </nav>
+  </aside>
+
+  <!-- HERO SLIDER -->
+  <section class="hero" aria-label="Featured collections">
+    <div class="hero-slider" id="heroSlider">
+
+      <article class="slide active" data-slide="0">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <span class="slide-eyebrow">The Spring / Summer Edit</span>
+            <h1 class="slide-title">
+              <span class="line">Dress like</span>
+              <span class="line">you <em>mean it.</em></span>
+            </h1>
+            <p class="slide-desc">Discover a curated collection of modern essentials designed for confidence, comfort, and effortless everyday style.</p>
+            <div class="slide-actions">
+              <a class="btn-primary" href="shop.html">
+                Shop Collection
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn-ghost" href="about.html#lookbook">Explore the lookbook</a>
+            </div>
+            <div class="slide-meta">
+              <div class="meta-item">
+                <span class="meta-num">250+</span>
+                <span class="meta-label">New styles</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">48h</span>
+                <span class="meta-label">Fast delivery</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">4.9/5</span>
+                <span class="meta-label">Customer rating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-media">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1600&auto=format&fit=crop" alt="Model wearing a stylish neutral outfit" fetchpriority="high" decoding="async">
+          <div class="slide-badge">
+            <span class="badge-label">Featured piece</span>
+            <span class="badge-title">The Linen Overshirt</span>
+            <span class="badge-price"><strong>$89</strong> <s>$120</s></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="1">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <span class="slide-eyebrow">New Arrivals</span>
+            <h2 class="slide-title">
+              <span class="line">Less noise.</span>
+              <span class="line">More <em>style.</em></span>
+            </h2>
+            <p class="slide-desc">Clean silhouettes, premium fabrics, and a monochrome palette built to last beyond the season. Wear it your way.</p>
+            <div class="slide-actions">
+              <a class="btn-primary" href="shop.html#new-arrivals">
+                Shop New In
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn-ghost" href="shop.html#categories">Browse categories</a>
+            </div>
+            <div class="slide-meta">
+              <div class="meta-item">
+                <span class="meta-num">100%</span>
+                <span class="meta-label">Quality fabrics</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">30 day</span>
+                <span class="meta-label">Free returns</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">24/7</span>
+                <span class="meta-label">Customer care</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-media">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1600&auto=format&fit=crop" alt="Fashion model in black and white outfit" loading="lazy" decoding="async">
+          <div class="slide-badge">
+            <span class="badge-label">Trending now</span>
+            <span class="badge-title">The Structured Blazer</span>
+            <span class="badge-price"><strong>$149</strong></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="2">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <span class="slide-eyebrow">The Essentials Collection</span>
+            <h2 class="slide-title">
+              <span class="line">Built for</span>
+              <span class="line">every <em>day.</em></span>
+            </h2>
+            <p class="slide-desc">From crisp tees to tailored trousers Ã¢â‚¬â€ the pieces you reach for again and again. Simple. Sharp. Timeless.</p>
+            <div class="slide-actions">
+              <a class="btn-primary" href="shop.html">
+                Shop Essentials
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn-ghost" href="about.html#lookbook">See the story</a>
+            </div>
+            <div class="slide-meta">
+              <div class="meta-item">
+                <span class="meta-num">60+</span>
+                <span class="meta-label">Essential pieces</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">SÃ¢â‚¬â€œXXL</span>
+                <span class="meta-label">Inclusive sizing</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">2026</span>
+                <span class="meta-label">New season</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-media">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600&auto=format&fit=crop" alt="Woman shopping in stylish outfit" loading="lazy" decoding="async">
+          <div class="slide-badge">
+            <span class="badge-label">EditorÃ¢â‚¬â„¢s pick</span>
+            <span class="badge-title">The Everyday Trench</span>
+            <span class="badge-price"><strong>$179</strong></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="3">
+        <div class="slide-content">
+          <div class="slide-inner">
+            <span class="slide-eyebrow">Accessories &amp; Details</span>
+            <h2 class="slide-title">
+              <span class="line">Finish the</span>
+              <span class="line"><em>look.</em></span>
+            </h2>
+            <p class="slide-desc">The right details change everything. Discover watches, bags, and essentials designed to complete your signature style.</p>
+            <div class="slide-actions">
+              <a class="btn-primary" href="shop.html">
+                Shop Accessories
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn-ghost" href="shop.html#new-arrivals">See whatâ€™s new</a>
+            </div>
+            <div class="slide-meta">
+              <div class="meta-item">
+                <span class="meta-num">40+</span>
+                <span class="meta-label">Accessories</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">Premium</span>
+                <span class="meta-label">Materials</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-num">Gift</span>
+                <span class="meta-label">Ready picks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-media">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1600&auto=format&fit=crop" alt="Minimal watch and accessories" loading="lazy" decoding="async">
+          <div class="slide-badge">
+            <span class="badge-label">New accessory</span>
+            <span class="badge-title">Minimal Steel Watch</span>
+            <span class="badge-price"><strong>$160</strong></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="hero-controls">
+      <div class="hero-arrows">
+        <button class="hero-arrow" id="heroPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </button>
+        <button class="hero-arrow" id="heroNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="hero-dots" id="heroDots" aria-label="Slide navigation">
+        <button class="hero-dot active" data-slide="0" aria-label="Go to slide 1" aria-current="true"></button>
+        <button class="hero-dot" data-slide="1" aria-label="Go to slide 2"></button>
+        <button class="hero-dot" data-slide="2" aria-label="Go to slide 3"></button>
+        <button class="hero-dot" data-slide="3" aria-label="Go to slide 4"></button>
+      </div>
+      <div class="hero-counter"><span id="heroCurrent">01</span> <span>/ 04</span></div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="scroll-line"></span>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- BENEFITS -->
+  <div class="benefits" aria-label="Store benefits">
+    <div class="container">
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M16 10h4l2 3v4h-6v-7z"/><circle cx="8" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+        </div>
+        <div>
+          <h4>Free Shipping</h4>
+          <p>On all orders over $120, worldwide.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.74"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <div>
+          <h4>Easy Returns</h4>
+          <p>30-day hassle-free returns & exchanges.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5.5 3.4 8.4 8 11 4.6-2.6 8-5.5 8-11V5l-8-3z"/><path d="m9 12 2 2 4-5"/></svg>
+        </div>
+        <div>
+          <h4>Secure Payment</h4>
+          <p>100% protected checkout, every time.</p>
+        </div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <h4>24/7 Support</h4>
+          <p>Real people, ready to help anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories" aria-labelledby="categories-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Shop by category</span>
+          <h2 id="categories-title">Find your style.</h2>
+          <p>From everyday essentials to statement pieces Ã¢â‚¬â€ explore the collections made to fit your life.</p>
+        </div>
+        <a class="link-arrow js-open-categories" href="shop.html#categories">View all categories
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="categories-grid">
+        <a class="category-card" href="shop.html">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=900&auto=format&fit=crop" alt="Women's clothing collection" loading="lazy" decoding="async">
+          <div class="category-overlay">
+            <span class="category-count">128 Products</span>
+            <h3 class="category-name">Women</h3>
+            <span class="category-cta">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="shop.html">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=900&auto=format&fit=crop" alt="Men's clothing collection" loading="lazy" decoding="async">
+          <div class="category-overlay">
+            <span class="category-count">96 Products</span>
+            <h3 class="category-name">Men</h3>
+            <span class="category-cta">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="shop.html">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=900&auto=format&fit=crop" alt="New arrivals collection" loading="lazy" decoding="async">
+          <div class="category-overlay">
+            <span class="category-count">64 Products</span>
+            <h3 class="category-name">New Arrivals</h3>
+            <span class="category-cta">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="category-card" href="shop.html">
+          <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?q=80&w=900&auto=format&fit=crop" alt="Accessories collection" loading="lazy" decoding="async">
+          <div class="category-overlay">
+            <span class="category-count">52 Products</span>
+            <h3 class="category-name">Accessories</h3>
+            <span class="category-cta">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" id="shop" aria-labelledby="shop-title" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Best sellers</span>
+          <h2 id="shop-title">People are loving these.</h2>
+          <p>The most-wanted pieces, picked by our community. Quality you can feel, style you'll keep coming back to.</p>
+        </div>
+        <a class="link-arrow" href="shop.html#new-arrivals">Shop all products
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <article class="product-card">
+          <div class="product-media">
+            <a href="product.html?id=classic-cotton-tee">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=900&auto=format&fit=crop" alt="Classic white t-shirt" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1527719327859-c6ce80353573?q=80&w=900&auto=format&fit=crop" alt="Classic white t-shirt detail" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges">
+              <span class="p-badge dark">Bestseller</span>
+            </div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Classic Cotton Tee">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Classic Cotton Tee" title="Compare" data-name="Classic Cotton Tee" data-price="$35.00" data-brand="Codex Essentials" data-badge="Bestseller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Classic Cotton Tee on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Classic%20Cotton%20Tee%0ABrand%3A%20Codex%20Essentials%0APrice%3A%20%2435.00%0ATag%3A%20Bestseller%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Essentials</span>
+            <h3 class="product-name"><a href="product.html?id=classic-cotton-tee">Classic Cotton Tee</a></h3>
+            <div class="product-price"><span class="price-current">$35.00</span></div>
+            <div class="product-colors">
+              <button class="color-dot active" style="background:#F2F0EC" title="Off white" data-img="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=900&auto=format&fit=crop" aria-label="Color Off white"></button>
+              <button class="color-dot" style="background:#111111" title="Black" data-img="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=900&auto=format&fit=crop" aria-label="Color Black"></button>
+              <button class="color-dot" style="background:#B8B2A8" title="Stone" data-img="https://images.unsplash.com/photo-1527719327859-c6ce80353573?q=80&w=900&auto=format&fit=crop" aria-label="Color Stone"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card">
+          <div class="product-media">
+            <a href="product.html?id=relaxed-denim-jacket">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=900&auto=format&fit=crop" alt="Denim jacket" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?q=80&w=900&auto=format&fit=crop" alt="Denim jacket styled" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges">
+              <span class="p-badge">New</span>
+            </div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Relaxed Denim Jacket">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Relaxed Denim Jacket" title="Compare" data-name="Relaxed Denim Jacket" data-price="$129.00" data-brand="Codex Denim" data-badge="New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Relaxed Denim Jacket on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Relaxed%20Denim%20Jacket%0ABrand%3A%20Codex%20Denim%0APrice%3A%20%24129.00%0ATag%3A%20New%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Denim</span>
+            <h3 class="product-name"><a href="product.html?id=relaxed-denim-jacket">Relaxed Denim Jacket</a></h3>
+            <div class="product-price"><span class="price-current">$129.00</span></div>
+            <div class="product-colors">
+              <button class="color-dot active" style="background:#6F8293" title="Light wash" data-img="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=900&auto=format&fit=crop" aria-label="Color Light wash"></button>
+              <button class="color-dot" style="background:#2F3A44" title="Dark wash" data-img="https://images.unsplash.com/photo-1516257984-b1b4d707412e?q=80&w=900&auto=format&fit=crop" aria-label="Color Dark wash"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card">
+          <div class="product-media">
+            <a href="product.html?id=tailored-wide-trousers">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=900&auto=format&fit=crop" alt="Tailored trousers" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=900&auto=format&fit=crop" alt="Tailored trousers styled" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges">
+              <span class="p-badge sale">-25%</span>
+            </div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Tailored Wide Trousers">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Tailored Wide Trousers" title="Compare" data-name="Tailored Wide Trousers" data-price="$89.00" data-brand="Codex Studio" data-badge="-25%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Tailored Wide Trousers on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Tailored%20Wide%20Trousers%0ABrand%3A%20Codex%20Studio%0APrice%3A%20%2489.00%20(was%20%24119.00)%0ATag%3A%20-25%25%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Studio</span>
+            <h3 class="product-name"><a href="product.html?id=tailored-wide-trousers">Tailored Wide Trousers</a></h3>
+            <div class="product-price">
+              <span class="price-current">$89.00</span>
+              <span class="price-old">$119.00</span>
+            </div>
+            <div class="product-colors">
+              <button class="color-dot active" style="background:#111111" title="Black" data-img="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=900&auto=format&fit=crop" aria-label="Color Black"></button>
+              <button class="color-dot" style="background:#D8D2C8" title="Sand" data-img="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=900&auto=format&fit=crop" aria-label="Color Sand"></button>
+              <button class="color-dot" style="background:#6C6A66" title="Grey" data-img="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?q=80&w=900&auto=format&fit=crop" aria-label="Color Grey"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card">
+          <div class="product-media">
+            <a href="product.html?id=oversized-wool-coat">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=900&auto=format&fit=crop" alt="Long coat" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=900&auto=format&fit=crop" alt="Long coat styled" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges">
+              <span class="p-badge accent">Limited</span>
+            </div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="The Oversized Wool Coat">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare The Oversized Wool Coat" title="Compare" data-name="The Oversized Wool Coat" data-price="$220.00" data-brand="Codex Atelier" data-badge="Limited"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order The Oversized Wool Coat on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20The%20Oversized%20Wool%20Coat%0ABrand%3A%20Codex%20Atelier%0APrice%3A%20%24220.00%0ATag%3A%20Limited%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Atelier</span>
+            <h3 class="product-name"><a href="product.html?id=oversized-wool-coat">The Oversized Wool Coat</a></h3>
+            <div class="product-price"><span class="price-current">$220.00</span></div>
+            <div class="product-colors">
+              <button class="color-dot active" style="background:#B8A88A" title="Camel" data-img="https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=900&auto=format&fit=crop" aria-label="Color Camel"></button>
+              <button class="color-dot" style="background:#111111" title="Black" data-img="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=900&auto=format&fit=crop" aria-label="Color Black"></button>
+            </div>
+            <div class="product-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>(48)</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROMO BANNER -->
+  <section class="promo-banner" aria-label="Seasonal promotion">
+    <div class="promo-media">
+      <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=1400&auto=format&fit=crop" alt="Monochrome fashion editorial" loading="lazy" decoding="async">
+    </div>
+    <div class="promo-content">
+      <div class="promo-inner">
+        <span class="eyebrow">Limited time offer</span>
+        <h2>The Black &amp; White <em>edit.</em></h2>
+        <p>Timeless contrast. Effortless confidence. Shop our signature monochrome collection and get up to 40% off selected pieces before the season ends.</p>
+        <div class="countdown" id="countdown" aria-label="Sale countdown">
+          <div class="count-box"><span class="count-num" id="cdDays">00</span><span class="count-label">Days</span></div>
+          <div class="count-box"><span class="count-num" id="cdHours">00</span><span class="count-label">Hours</span></div>
+          <div class="count-box"><span class="count-num" id="cdMins">00</span><span class="count-label">Mins</span></div>
+          <div class="count-box"><span class="count-num" id="cdSecs">00</span><span class="count-label">Secs</span></div>
+        </div>
+        <a class="btn-primary" href="shop.html">
+          Shop the sale
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section" id="new-arrivals" aria-labelledby="new-arrivals-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Just dropped</span>
+          <h2 id="new-arrivals-title">New arrivals.</h2>
+          <p>Fresh silhouettes and everyday staples, just landed. Be the first to wear whatÃ¢â‚¬â„¢s next.</p>
+        </div>
+        <div class="tabs" aria-label="Product filters">
+          <button class="tab-btn active" data-filter="all">All</button>
+          <button class="tab-btn" data-filter="women">Women</button>
+          <button class="tab-btn" data-filter="men">Men</button>
+          <button class="tab-btn" data-filter="accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="arrivalsGrid">
+        <!-- A1 -->
+        <article class="product-card" data-category="women">
+          <div class="product-media">
+            <a href="product.html?id=relaxed-summer-dress">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=900&auto=format&fit=crop" alt="Yellow-toned fashion look" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=900&auto=format&fit=crop" alt="Dress detail" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges"><span class="p-badge">New</span></div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Relaxed Summer Dress">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Relaxed Summer Dress" title="Compare" data-name="Relaxed Summer Dress" data-price="$110.00" data-brand="Codex Woman" data-badge="New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Relaxed Summer Dress on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Relaxed%20Summer%20Dress%0ABrand%3A%20Codex%20Woman%0APrice%3A%20%24110.00%0ATag%3A%20New%0ACategory%3A%20women%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Woman</span>
+            <h3 class="product-name"><a href="product.html?id=relaxed-summer-dress">Relaxed Summer Dress</a></h3>
+            <div class="product-price"><span class="price-current">$110.00</span></div>
+          </div>
+        </article>
+
+        <!-- A2 -->
+        <article class="product-card" data-category="men">
+          <div class="product-media">
+            <a href="product.html?id=premium-overshirt">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=900&auto=format&fit=crop" alt="Men's casual outfit" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?q=80&w=900&auto=format&fit=crop" alt="Men's outfit detail" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges"><span class="p-badge">New</span></div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Premium Overshirt">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Premium Overshirt" title="Compare" data-name="Premium Overshirt" data-price="$95.00" data-brand="Codex Man" data-badge="New"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Premium Overshirt on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Premium%20Overshirt%0ABrand%3A%20Codex%20Man%0APrice%3A%20%2495.00%0ATag%3A%20New%0ACategory%3A%20men%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Man</span>
+            <h3 class="product-name"><a href="product.html?id=premium-overshirt">Premium Overshirt</a></h3>
+            <div class="product-price"><span class="price-current">$95.00</span></div>
+          </div>
+        </article>
+
+        <!-- A3 -->
+        <article class="product-card" data-category="accessories">
+          <div class="product-media">
+            <a href="product.html?id=minimal-steel-watch">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop" alt="Minimal watch accessory" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=900&auto=format&fit=crop" alt="Watch detail" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges"><span class="p-badge dark">Trending</span></div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Minimal Steel Watch">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Minimal Steel Watch" title="Compare" data-name="Minimal Steel Watch" data-price="$160.00" data-brand="Codex Accessories" data-badge="Trending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Minimal Steel Watch on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Minimal%20Steel%20Watch%0ABrand%3A%20Codex%20Accessories%0APrice%3A%20%24160.00%0ATag%3A%20Trending%0ACategory%3A%20accessories%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Accessories</span>
+            <h3 class="product-name"><a href="product.html?id=minimal-steel-watch">Minimal Steel Watch</a></h3>
+            <div class="product-price"><span class="price-current">$160.00</span></div>
+          </div>
+        </article>
+
+        <!-- A4 -->
+        <article class="product-card" data-category="women">
+          <div class="product-media">
+            <a href="product.html?id=structured-long-coat">
+              <img class="img-primary" src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=900&auto=format&fit=crop" alt="Elegant coat" loading="lazy" decoding="async">
+              <img class="img-hover" src="https://images.unsplash.com/photo-1548624149-f9b1859aa7d0?q=80&w=900&auto=format&fit=crop" alt="Coat detail" loading="lazy" decoding="async">
+            </a>
+            <div class="product-badges"><span class="p-badge sale">-20%</span></div>
+            <div class="product-actions">
+              <button class="quick-add" data-product="Structured Long Coat">Add to bag</button>
+              <button class="quick-action compare-btn" aria-label="Compare Structured Long Coat" title="Compare" data-name="Structured Long Coat" data-price="$184.00" data-brand="Codex Atelier" data-badge="-20%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15 21 21"/><path d="M4 4l5 5"/></svg></button>
+              <a class="quick-action wa-btn" aria-label="Order Structured Long Coat on WhatsApp" title="WhatsApp" href="https://wa.me/2348165458444?text=Hello%20CODEX%2C%20I%20am%20interested%20in%20this%20product%3A%0AProduct%3A%20Structured%20Long%20Coat%0ABrand%3A%20Codex%20Atelier%0APrice%3A%20%24184.00%20(was%20%24230.00)%0ATag%3A%20-20%25%0ACategory%3A%20women%0APlease%20share%20availability%20and%20delivery%20details." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.01 24h.01c6.62 0 12-5.37 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.82h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.65.95.97-3.56-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.46-4.45 9.9-9.93 9.82zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg></a>
+              <button class="quick-action wish-btn" aria-label="Add to wishlist" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Codex Atelier</span>
+            <h3 class="product-name"><a href="product.html?id=structured-long-coat">Structured Long Coat</a></h3>
+            <div class="product-price"><span class="price-current">$184.00</span> <span class="price-old">$230.00</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- LOOKBOOK / EDITORIAL -->
+  <section class="lookbook" id="lookbook" aria-label="Lookbook editorial">
+    <div class="lookbook-media">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1400&auto=format&fit=crop" alt="Clothing rack editorial lookbook" loading="lazy" decoding="async">
+    </div>
+    <div class="lookbook-content">
+      <div class="lookbook-inner">
+        <span class="eyebrow">The Lookbook</span>
+        <h2>Made to be worn.<br>Made to last.</h2>
+        <p>We believe great style shouldnÃ¢â‚¬â„¢t be complicated. Every piece in our collection is thoughtfully designed with quality materials, clean lines, and a fit that feels as good as it looks.</p>
+        <a class="btn-light" href="shop.html">
+          Explore the collection
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <div class="lookbook-features">
+          <div class="lookbook-feat">
+            <h5>Premium Materials</h5>
+            <p>Carefully sourced fabrics chosen for comfort and durability.</p>
+          </div>
+          <div class="lookbook-feat">
+            <h5>Timeless Design</h5>
+            <p>Pieces that outlast trends and work season after season.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What people say</span>
+          <h2 id="testimonials-title">Loved by thousands.</h2>
+          <p>Real reviews from customers who made CODEX part of their everyday style.</p>
+        </div>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>Ã¢â‚¬Å“The quality is honestly better than I expected. The fit is perfect and the fabric feels premium. IÃ¢â‚¬â„¢ve already ordered two more pieces.Ã¢â‚¬Â</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=120&auto=format&fit=crop" alt="Portrait of Amara" loading="lazy" decoding="async">
+            <div>
+              <span class="author-name">Amara O.</span>
+              <span class="author-meta">Verified buyer Ã‚Â· Lagos</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>Ã¢â‚¬Å“Love the clean black-and-white aesthetic. The site is easy to shop, delivery was fast, and the packaging felt really thoughtful.Ã¢â‚¬Â</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" alt="Portrait of Daniel" loading="lazy" decoding="async">
+            <div>
+              <span class="author-name">Daniel K.</span>
+              <span class="author-meta">Verified buyer Ã‚Â· London</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>Ã¢â‚¬Å“Finally found a brand that nails minimal style. Everything I bought pairs so easily Ã¢â‚¬â€ itÃ¢â‚¬â„¢s made getting dressed effortless.Ã¢â‚¬Â</blockquote>
+          <div class="testimonial-author">
+            <img class="author-avatar" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=120&auto=format&fit=crop" alt="Portrait of Sophia" loading="lazy" decoding="async">
+            <div>
+              <span class="author-name">Sophia R.</span>
+              <span class="author-meta">Verified buyer Ã‚Â· New York</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS STRIP -->
+  <div class="brands" aria-label="As seen in">
+    <div class="container">
+      <span class="brand-label">As seen in</span>
+      <div class="brand-logos">
+        <span>VOGUE</span>
+        <span>ELLE</span>
+        <span>GQ</span>
+        <span>Esquire</span>
+        <span>BAZAAR</span>
+      </div>
+      <span class="brand-label" style="opacity:0.5">Since 2026</span>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM STRIP -->
+  <section class="insta-strip" aria-label="Instagram gallery">
+    <div class="insta-head">
+      <div class="container">
+        <span class="eyebrow" style="justify-content:center;">Follow the mood</span>
+        <h2>@codex</h2>
+        <p>Join the community. Tag us to be featured. <a href="https://www.instagram.com/" target="_blank" rel="noopener">Follow on Instagram</a></p>
+      </div>
+    </div>
+    <div class="insta-grid">
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 1">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=700&auto=format&fit=crop" alt="Fashion post 1" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 2">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=700&auto=format&fit=crop" alt="Fashion post 2" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 3">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=700&auto=format&fit=crop" alt="Fashion post 3" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 4">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=700&auto=format&fit=crop" alt="Fashion post 4" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 5">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=700&auto=format&fit=crop" alt="Fashion post 5" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+      <a class="insta-item" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post 6">
+        <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?q=80&w=700&auto=format&fit=crop" alt="Fashion post 6" loading="lazy" decoding="async">
+        <div class="insta-overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></div>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- VALUE PROPS / WHY CODEX -->
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Why CODEX</span>
+          <h2 id="why-title">More than just clothes.</h2>
+          <p>We build a wardrobe you can rely on â€” thoughtful design, honest quality, and a shopping experience that feels effortless.</p>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.86L20 7.76l-4 3.9.94 5.49L12 14.77 7.06 17.15 8 11.66l-4-3.9 5.6-.9L12 2z"/></svg>
+          </div>
+          <h3>Curated Quality</h3>
+          <p>Every piece is selected for fabric, fit, and finish â€” so you get fewer, better things.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </div>
+          <h3>Timeless Essentials</h3>
+          <p>Clean silhouettes that outlast trends. Build a wardrobe that works season after season.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Made with Care</h3>
+          <p>Responsible sourcing and thoughtful production, because what you wear should feel good in every way.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-5"/></svg>
+          </div>
+          <h3>Easy Shopping</h3>
+          <p>Fast delivery, simple returns, and support that actually helps â€” from browse to doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section blog-section" id="blog" aria-labelledby="blog-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The Journal</span>
+          <h2 id="blog-title">Style, stories &amp; more.</h2>
+          <p>Guides, edits, and inspiration from the CODEX world â€” for the way you actually dress.</p>
+        </div>
+        <a class="link-arrow" href="blog.html">Read all articles
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <a class="blog-media" href="blog-post.html?post=capsule-wardrobe">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Minimal wardrobe on clothing rack" loading="lazy" decoding="async">
+          </a>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Style Guide</span>
+              <span>Dec 12, 2026</span>
+              <span>5 min read</span>
+            </div>
+            <h3 class="blog-title"><a href="blog-post.html?post=capsule-wardrobe">How to Build a Capsule Wardrobe That Actually Works</a></h3>
+            <p class="blog-excerpt">Fewer pieces, more outfits. A practical guide to building a wardrobe you love to wear every single day.</p>
+            <a class="blog-read" href="blog-post.html?post=capsule-wardrobe">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <a class="blog-media" href="blog-post.html?post=monochrome-style">
+            <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=1200&auto=format&fit=crop" alt="Black and white fashion editorial" loading="lazy" decoding="async">
+          </a>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Editorial</span>
+              <span>Dec 8, 2026</span>
+              <span>4 min read</span>
+            </div>
+            <h3 class="blog-title"><a href="blog-post.html?post=monochrome-style">The Power of Black &amp; White: Why Monochrome Never Fails</a></h3>
+            <p class="blog-excerpt">From the runway to real life â€” how the simplest palette makes the strongest statement.</p>
+            <a class="blog-read" href="blog-post.html?post=monochrome-style">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <a class="blog-media" href="blog-post.html?post=season-essentials">
+            <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?q=80&w=1200&auto=format&fit=crop" alt="Clothing store interior" loading="lazy" decoding="async">
+          </a>
+          <div class="blog-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Trends</span>
+              <span>Dec 2, 2026</span>
+              <span>6 min read</span>
+            </div>
+            <h3 class="blog-title"><a href="blog-post.html?post=season-essentials">5 Pieces Every Modern Wardrobe Needs This Season</a></h3>
+            <p class="blog-excerpt">The key silhouettes and fabrics defining the season â€” and how to wear them your own way.</p>
+            <a class="blog-read" href="blog-post.html?post=season-essentials">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- NEWSLETTER -->
+  <section class="newsletter" aria-labelledby="newsletter-title">
+    <div class="container">
+      <div class="newsletter-box">
+        <div>
+          <span class="eyebrow">Join the list</span>
+          <h2 id="newsletter-title">Get 10% off your first order.</h2>
+          <p>Subscribe for early access to new drops, exclusive offers, and style stories Ã¢â‚¬â€ straight to your inbox.</p>
+        </div>
+        <div class="newsletter-form">
+          <form class="form-row" id="newsletterForm">
+            <label class="sr-only" for="emailInput" style="position:absolute;left:-9999px;">Email address</label>
+            <input type="email" id="emailInput" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="form-note" id="newsletterNote">By subscribing, you agree to our <a href="privacy.html">Privacy Policy</a>. Unsubscribe anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SLIDE PANELS -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+  <aside class="side-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:4px;display:block;">Shopping bag</span>
+        <h3>Your cart</h3>
+      </div>
+      <button class="drawer-close" id="cartDrawerClose" aria-label="Close cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Subtotal</span><strong id="cartDrawerTotal">$0.00</strong></div>
+      <p class="drawer-note">Shipping and taxes calculated at checkout.</p>
+      <a class="btn-primary" href="cart.html" style="width:100%;justify-content:center;">View cart</a>
+      <a class="btn-ghost-dark" href="checkout.html" style="width:100%;justify-content:center;text-align:center;">Checkout</a>
+    </div>
+  </aside>
+
+  <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true" aria-label="Wishlist">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:4px;display:block;">Saved items</span>
+        <h3>Your wishlist</h3>
+      </div>
+      <button class="drawer-close" id="wishlistDrawerClose" aria-label="Close wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="wishlistDrawerBody"></div>
+    <div class="drawer-foot">
+      <a class="btn-primary" href="wishlist.html" style="width:100%;justify-content:center;">View wishlist</a>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="imgs/codex white.png" alt="CODEX" width="180" height="40">
+          <p>A modern fashion marketplace built for people who value quality, simplicity, and timeless style.</p>
+          <div class="socials" aria-label="Social media">
+            <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a class="social" href="https://x.com/" target="_blank" rel="noopener" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="social" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+            <a class="social" href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 3 5.73 3 9.93c0 2.34 1.25 4.44 3.15 5.22.35.14.67 0 .77-.38l.26-1.02c.08-.31.05-.42-.18-.69-.62-.73-.91-1.68-.91-2.78 0-3.58 2.68-6.79 6.98-6.79 3.81 0 5.9 2.33 5.9 5.44 0 4.09-1.81 7.54-4.5 7.54-1.48 0-2.59-1.23-2.24-2.73.43-1.8 1.25-3.74 1.25-5.04 0-1.16-.62-2.13-1.91-2.13-1.52 0-2.74 1.57-2.74 3.67 0 1.34.45 2.24.45 2.24l-1.83 7.75c-.54 2.3-.08 5.12-.04 5.4.02.17.24.21.34.08.14-.19 1.97-2.44 2.59-4.69.18-.64 1.02-3.98 1.02-3.98.5.96 1.97 1.8 3.53 1.8 4.64 0 7.79-4.23 7.79-9.9C22.67 5.74 18.3 2 12.04 2z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html?category=Women">Women</a></li>
+            <li><a href="shop.html?category=Men">Men</a></li>
+            <li><a href="shop.html#new-arrivals">New Arrivals</a></li>
+            <li><a href="shop.html?category=Accessories">Accessories</a></li>
+            <li><a href="shop.html?sale=1">Sale</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Careers</a></li>
+            <li><a href="about.html#values">Sustainability</a></li>
+            <li><a href="contact.html">Press</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Customer Service</a></li>
+            <li><a href="shipping.html">Shipping &amp; Delivery</a></li>
+            <li><a href="returns.html">Returns &amp; Exchanges</a></li>
+            <li><a href="size-guide.html">Size Guide</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>120 Fashion Avenue, New York, NY 10001</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>08165458444</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              <span>hello@codex.store</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CODEX. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Cookies</a>
+        </div>
+        <div class="payments" aria-label="Accepted payment methods">
+          <span class="pay-pill">VISA</span>
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">PayPal</span>
+          <span class="pay-pill">Apple Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="compare-bar" id="compareBar" aria-live="polite">
+    <span><strong id="compareCount">0</strong> products in compare</span>
+    <button type="button" id="compareView">Compare now</button>
+    <button type="button" class="compare-clear" id="compareClear">Clear</button>
+  </div>
+
+    <script src="assets/js/products.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
