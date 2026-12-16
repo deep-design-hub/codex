@@ -427,58 +427,30 @@
         });
       });
 
-      // ---------- COMPARE ----------
-      const compareSet = new Map();
+      // ---------- COMPARE (legacy bar bridge -> localStorage system) ----------
       const compareBar = document.getElementById('compareBar');
-      const compareCount = document.getElementById('compareCount');
       const compareClear = document.getElementById('compareClear');
       const compareView = document.getElementById('compareView');
-
       function updateCompareBar() {
-        const n = compareSet.size;
-        if (compareCount) compareCount.textContent = String(n);
+        const items = JSON.parse(localStorage.getItem('codex-compare') || '[]');
+        const n = items.length;
+        document.querySelectorAll('#compareCount, #compareBarCount').forEach(el => { el.textContent = String(n); });
         if (compareBar) compareBar.classList.toggle('show', n > 0);
       }
-
-      document.querySelectorAll('.compare-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const name = btn.getAttribute('data-name') || 'Product';
-          if (compareSet.has(name)) {
-            compareSet.delete(name);
-            btn.classList.remove('active');
-          } else {
-            compareSet.set(name, {
-              name: name,
-              price: btn.getAttribute('data-price') || '',
-              brand: btn.getAttribute('data-brand') || '',
-              badge: btn.getAttribute('data-badge') || ''
-            });
-            btn.classList.add('active');
-          }
-          updateCompareBar();
-        });
-      });
-
       if (compareClear) {
         compareClear.addEventListener('click', function () {
-          compareSet.clear();
+          localStorage.setItem('codex-compare', '[]');
           document.querySelectorAll('.compare-btn.active').forEach(function (b) { b.classList.remove('active'); });
           updateCompareBar();
         });
       }
       if (compareView) {
         compareView.addEventListener('click', function () {
-          if (compareSet.size === 0) return;
-          const items = Array.from(compareSet.values()).map(function (p, i) {
-            return (i + 1) + '. ' + p.name + ' - ' + p.price + (p.brand ? ' (' + p.brand + ')' : '') + (p.badge ? ' [' + p.badge + ']' : '');
-          }).join('\n');
-          alert('Compare products:\n\n' + items);
+          window.location.href = 'compare.html';
         });
       }
-
-      // ---------- NEWSLETTER ----------
+      updateCompareBar();
+  // ---------- NEWSLETTER ----------
       const form = document.getElementById('newsletterForm');
       const note = document.getElementById('newsletterNote');
       if (form) {
@@ -514,7 +486,10 @@
   ], compare: JSON.parse(localStorage.getItem('codex-compare') || '[]') } };
 
   function saveCompare(){ localStorage.setItem('codex-compare', JSON.stringify(drawerState.items.compare)); syncCompareCount(); }
-  function syncCompareCount(){ const el=document.getElementById('compareCount'); if(el) el.textContent = String(drawerState.items.compare.length); }
+  function syncCompareCount(){
+    const n = String(drawerState.items.compare.length);
+    document.querySelectorAll('#compareCount, #compareBarCount').forEach(el => { el.textContent = n; });
+  }
   syncCompareCount();
 
   function closeAllDrawers() {
@@ -638,7 +613,7 @@
       syncWishCount(); renderWishlistDrawer(); openDrawer(wishlistDrawer, wishlistToggle);
     }, { capture: true });
   });
-  // compare buttons on cards -> store and go/count
+  // compare buttons on cards -> add to compare (no redirect)
   document.querySelectorAll('.compare-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault(); e.stopImmediatePropagation();
@@ -646,8 +621,16 @@
       const name = btn.dataset.name || card?.querySelector('.product-name')?.textContent?.trim();
       const prod = (window.CODEX_PRODUCTS||[]).find(p=>p.name===name || p.id===card?.getAttribute('data-id'));
       if(!prod) return;
-      if(!drawerState.items.compare.find(x=>x.id===prod.id)) { drawerState.items.compare.push({ id:prod.id, name:prod.name, brand:prod.brand, price:prod.price, img:prod.images[0], category:prod.category, badge:prod.badge||'', rating:prod.rating, sizes:prod.sizes.join(', '), color:prod.colors.map(c=>c.name).join(', ') }); saveCompare(); }
-      window.location.href = 'compare.html';
+      const exists = drawerState.items.compare.find(x=>x.id===prod.id);
+      if(exists) {
+        drawerState.items.compare = drawerState.items.compare.filter(x=>x.id!==prod.id);
+        btn.classList.remove('active');
+      } else {
+        drawerState.items.compare.push({ id:prod.id, name:prod.name, brand:prod.brand, price:prod.price, img:prod.images[0], category:prod.category, badge:prod.badge||'', rating:prod.rating, sizes:(prod.sizes||[]).join(', '), color:(prod.colors||[]).map(c=>c.name).join(', ') });
+        btn.classList.add('active');
+      }
+      saveCompare();
+      syncCompareCount();
     }, { capture: true });
   });
 
@@ -678,8 +661,14 @@
   });
   document.addEventListener('codex:add-compare', (e)=>{
     const prod=e.detail; if(!prod) return;
-    if(!drawerState.items.compare.find(x=>x.id===prod.id)) { drawerState.items.compare.push({ id:prod.id, name:prod.name, brand:prod.brand, price:prod.price, img:prod.images?.[0], category:prod.category, badge:prod.badge||'', rating:prod.rating, sizes:(prod.sizes||[]).join(', '), color:(prod.colors||[]).map(c=>c.name).join(', ') }); saveCompare(); }
-    window.location.href = 'compare.html';
+    const exists = drawerState.items.compare.find(x=>x.id===prod.id);
+    if(exists) {
+      drawerState.items.compare = drawerState.items.compare.filter(x=>x.id!==prod.id);
+    } else {
+      drawerState.items.compare.push({ id:prod.id, name:prod.name, brand:prod.brand, price:prod.price, img:prod.images?.[0], category:prod.category, badge:prod.badge||'', rating:prod.rating, sizes:(prod.sizes||[]).join(', '), color:(prod.colors||[]).map(c=>c.name).join(', ') });
+    }
+    saveCompare();
+    syncCompareCount();
   });
   /* ---------- PAGE LOADER ---------- */
   (function(){
