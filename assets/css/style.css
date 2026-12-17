@@ -1824,17 +1824,3 @@ html[data-theme="dark"] .like-pill.active{background:#f5f4f1;color:#111;border-c
   .mobile-cat-list a{ padding:15px 0; font-size:15px; }
   .mobile-search-input{ height:50px; }
 }
-
-/* No product hover effects on touch/mobile */
-@media (hover: none), (max-width: 768px){
-  .product-card:hover .img-primary{ opacity:1 !important; }
-  .product-card:hover .img-hover{ opacity:0 !important; }
-  .product-card:hover .product-actions{ opacity:1; transform:none; }
-  .product-actions{ opacity:1 !important; transform:none !important; position:static; padding:12px 0 0; background:transparent; }
-  .product-media .img-hover{ display:none !important; }
-  .quick-add, .quick-action{ transform:none !important; }
-}
-.mobile-cat-item{ width:100%; padding:15px 0; border:none; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:15px; color:var(--text); background:none; text-align:left; cursor:pointer; text-decoration:none; }
-.mobile-cat-item:last-child{ border-bottom:none; }
-.mobile-cat-item span{ flex:1; }
-button.mobile-cat-item{ font:inherit; }
